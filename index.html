@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tatiana Cardona Studio | Uñas, Cejas, Lifting & Academia en Rionegro</title>
+  <meta name="description" content="Beauty Studio Premium en Rionegro. Más de 11 años de experiencia en Uñas, Cejas, Lifting y formación profesional como Docente & Master Trainer." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #faf6f2;
+      --bg-sand: #f1e8df;
+      --brown-dark: #2c1e18;
+      --brown-mid: #5d4037;
+      --brown-soft: #8d6e63;
+      --gold: #c49a6c;
+      --gold-light: #e2c7a4;
+      --white: #ffffff;
+      --shadow: 0 12px 32px rgba(44, 30, 24, 0.08);
+      --radius: 16px;
+      --transition: all 0.35s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--brown-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .serif {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Header / Navbar */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(250, 246, 242, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(196, 154, 108, 0.25);
+      transition: var(--transition);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--brown-dark);
+      letter-spacing: 0.04em;
+    }
+
+    .logo span {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    nav a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brown-mid);
+      transition: var(--transition);
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    .btn-nav {
+      background: var(--brown-dark);
+      color: var(--white) !important;
+      padding: 0.6rem 1.25rem;
+      border-radius: 50px;
+    }
+
+    .btn-nav:hover {
+      background: var(--gold);
+      color: var(--white) !important;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--brown-dark);
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(44, 30, 24, 0.82), rgba(93, 64, 55, 0.7)),
+        url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: var(--white);
+      padding: 7rem 1.5rem 4rem;
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      border: 1px solid var(--gold-light);
+      color: var(--gold-light);
+      padding: 0.4rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 4.8rem);
+      line-height: 1.08;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      font-weight: 300;
+      color: #f3ece6;
+      max-width: 650px;
+      margin: 0 auto 2.2rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary, .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: #b18657;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--white);
+      color: var(--white);
+    }
+
+    .btn-outline:hover {
+      background: var(--white);
+      color: var(--brown-dark);
+    }
+
+    /* Stats Bar */
+    .stats-bar {
+      background: var(--brown-dark);
+      color: var(--white);
+      padding: 2.2rem 1.5rem;
+    }
+
+    .stats-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      text-align: center;
+    }
+
+    .stat-item h3 {
+      font-size: 2.2rem;
+      color: var(--gold-light);
+    }
+
+    .stat-item p {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #d7ccc8;
+    }
+
+    /* Sections */
+    section {
+      padding: 5rem 1.5rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 3.5rem;
+    }
+
+    .section-subtitle {
+      color: var(--gold);
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      color: var(--brown-dark);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-header p {
+      color: var(--brown-soft);
+      font-size: 0.95rem;
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 2.4rem 2rem;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(196, 154, 108, 0.18);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold);
+    }
+
+    .service-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.7rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .service-card p {
+      font-size: 0.92rem;
+      color: var(--brown-soft);
+      margin-bottom: 1.5rem;
+    }
+
+    .service-link {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+    }
+
+    .service-link:hover {
+      color: var(--brown-dark);
+    }
+
+    /* Gallery */
+    .gallery-section {
+      background: var(--bg-sand);
+    }
+
+    .gallery-filters {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--brown-soft);
+      color: var(--brown-mid);
+      padding: 0.5rem 1.4rem;
+      border-radius: 50px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--brown-dark);
+      color: var(--white);
+      border-color: var(--brown-dark);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      height: 320px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.08);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(44, 30, 24, 0.82), transparent 60%);
+      opacity: 0;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.4rem;
+      color: var(--white);
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+
+    .gallery-overlay span {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold-light);
+    }
+
+    .gallery-overlay h4 {
+      font-size: 1.35rem;
+    }
+
+    /* Academy / About */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .split-image {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .split-image img {
+      width: 100%;
+      height: 460px;
+      object-fit: cover;
+    }
+
+    .split-text h2 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      margin-bottom: 1rem;
+    }
+
+    .split-text p {
+      color: var(--brown-soft);
+      margin-bottom: 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin-bottom: 2rem;
+    }
+
+    .feature-list li {
+      margin-bottom: 0.7rem;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    /* CTA Banner */
+    .cta-section {
+      background: var(--brown-dark);
+      color: var(--white);
+      text-align: center;
+      padding: 4.5rem 1.5rem;
+    }
+
+    .cta-section h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 1rem;
+    }
+
+    .cta-section p {
+      color: #d7ccc8;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+    }
+
+    /* Footer */
+    footer {
+      background: #1f1410;
+      color: #d7ccc8;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      font-size: 0.82rem;
+    }
+
+    footer a {
+      color: var(--gold-light);
+    }
+
+    .demo-credit {
+      margin-top: 0.8rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.76rem;
+      color: #a1887f;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 13, 10, 0.92);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-height: 85vh;
+      max-width: 90vw;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 2rem;
+      color: var(--white);
+      font-size: 2.2rem;
+      cursor: pointer;
+    }
+
+    /* WhatsApp Floating Button */
+    .wa-float {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: #25d366;
+      color: #fff;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.35);
+      z-index: 1500;
+      transition: var(--transition);
+    }
+
+    .wa-float:hover {
+      transform: scale(1.08);
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--bg-cream);
+        flex-direction: column;
+        padding: 1.5rem;
+        border-bottom: 1px solid rgba(196, 154, 108, 0.25);
+      }
+
+      nav ul.open {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#inicio" class="logo">Tatiana Cardona <span>Studio</span></a>
+      <div class="menu-toggle" id="menuToggle">&#9776;</div>
+      <nav>
+        <ul id="navMenu">
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#galeria">Galería</a></li>
+          <li><a href="#clases">Academia</a></li>
+          <li><a href="https://wa.me/573107770983?text=Hola%20Tatiana%2C%20me%20gustar%C3%ADa%20agendar%20una%20cita%20en%20tu%20estudio." target="_blank" class="btn-nav">Agendar Cita</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="inicio">
+    <div class="hero-content">
+      <span class="hero-badge">Beauty Studio Premium &bull; Rionegro</span>
+      <h1>Realza tu belleza con elegancia y precisión</h1>
+      <p>Especialistas en uñas, cejas y lifting de pestañas. Además, formación profesional avalada por más de 11 años de experiencia y confianza.</p>
+      <div class="hero-buttons">
+        <a href="https://wa.me/573107770983?text=Hola%20Tatiana%2C%20quiero%20informaci%C3%B3n%20para%20agendar%20una%20cita." target="_blank" class="btn-primary">Reservar por WhatsApp</a>
+        <a href="#galeria" class="btn-outline">Ver Galería</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats-bar">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <h3>+11</h3>
+        <p>Años de experiencia</p>
+      </div>
+      <div class="stat-item">
+        <h3>100%</h3>
+        <p>Atención personalizada</p>
+      </div>
+      <div class="stat-item">
+        <h3>Master</h3>
+        <p>Docente & Trainer</p>
+      </div>
+      <div class="stat-item">
+        <h3>Rionegro</h3>
+        <p>Estudio exclusivo</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <section id="servicios">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Nuestros Servicios</span>
+        <h2>Experiencias diseñadas para ti</h2>
+        <p>Trabajamos con técnicas de vanguardia y productos de alta gama para resultados duraderos e impecables.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div>
+            <div class="service-icon">💅</div>
+            <h3>Uñas de Lujo</h3>
+            <p>Manicura rusa, semipermanente, recubrimientos y estructuras con acabados limpios, delicados y de máxima duración.</p>
+          </div>
+          <a href="https://wa.me/573107770983?text=Hola%2C%20quiero%20agendar%20un%20servicio%20de%20u%C3%B1as." target="_blank" class="service-link">Agendar Uñas &rarr;</a>
+        </div>
+
+        <div class="service-card">
+          <div>
+            <div class="service-icon">✨</div>
+            <h3>Diseño de Cejas</h3>
+            <p>Visagismo personalizado, depilación con precisión, sombreado y laminado para enmarcar tu mirada de forma natural.</p>
+          </div>
+          <a href="https://wa.me/573107770983?text=Hola%2C%20quiero%20agendar%20un%20servicio%20de%20cejas." target="_blank" class="service-link">Agendar Cejas &rarr;</a>
+        </div>
+
+        <div class="service-card">
+          <div>
+            <div class="service-icon">🤎</div>
+            <h3>Lifting de Pestañas</h3>
+            <p>Elevación y curvatura natural desde la raíz, con nutrición profunda para una mirada expresiva sin necesidad de extensiones.</p>
+          </div>
+          <a href="https://wa.me/573107770983?text=Hola%2C%20quiero%20agendar%20un%20lifting%20de%20pesta%C3%B1as." target="_blank" class="service-link">Agendar Lifting &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="gallery-section" id="galeria">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Portafolio</span>
+        <h2>Galería Profesional</h2>
+        <p>Explora nuestros trabajos más destacados. Puedes reemplazar estas imágenes por las fotos reales del estudio en segundos.</p>
+      </div>
+
+      <div class="gallery-filters">
+        <button class="filter-btn active" data-filter="all">Todo</button>
+        <button class="filter-btn" data-filter="unas">Uñas</button>
+        <button class="filter-btn" data-filter="cejas">Cejas</button>
+        <button class="filter-btn" data-filter="lifting">Lifting</button>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="gallery-item" data-category="unas">
+          <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80" alt="Diseño de uñas elegante" />
+          <div class="gallery-overlay">
+            <span>Uñas</span>
+            <h4>Acabado Nude Premium</h4>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-category="unas">
+          <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=800&q=80" alt="Manicura impecable" />
+          <div class="gallery-overlay">
+            <span>Uñas</span>
+            <h4>Manicura & Estilo</h4>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-category="cejas">
+          <img src="https://images.unsplash.com/photo-1596704017254-9b121068fb31?auto=format&fit=crop&w=800&q=80" alt="Diseño de cejas" />
+          <div class="gallery-overlay">
+            <span>Cejas</span>
+            <h4>Visagismo Perfecto</h4>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-category="lifting">
+          <img src="https://images.unsplash.com/photo-1583001931096-959e9a1a6223?auto=format&fit=crop&w=800&q=80" alt="Lifting de pestañas" />
+          <div class="gallery-overlay">
+            <span>Lifting</span>
+            <h4>Mirada Natural</h4>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-category="unas">
+          <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=800&q=80" alt="Uñas acrílicas y gel" />
+          <div class="gallery-overlay">
+            <span>Uñas</span>
+            <h4>Estructura & Brillo</h4>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-category="cejas">
+          <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=800&q=80" alt="Cuidado de cejas y maquillaje" />
+          <div class="gallery-overlay">
+            <span>Cejas & Lifting</span>
+            <h4>Armonía Facial</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Academy / Master Trainer -->
+  <section id="clases">
+    <div class="container">
+      <div class="split-grid">
+        <div class="split-image">
+          <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=900&q=80" alt="Clases y formación profesional" />
+        </div>
+        <div class="split-text">
+          <span class="section-subtitle">Docente & Master Trainer</span>
+          <h2>Aprende de más de 11 años de trayectoria</h2>
+          <p>En Tatiana Cardona Studio no solo transformamos tu estilo, también formamos a las próximas profesionales de la belleza con acompañamiento cercano y técnicas reales de mesa de trabajo.</p>
+          <ul class="feature-list">
+            <li>🤎 Clases personalizadas y grupales en Rionegro.</li>
+            <li>✨ Técnicas actualizadas de uñas, cejas y lifting.</li>
+            <li>💎 Tips de bioseguridad, cuidado de herramientas y atención al cliente.</li>
+            <li>🎓 Mentoría basada en experiencia real de estudio.</li>
+          </ul>
+          <a href="https://wa.me/573107770983?text=Hola%20Tatiana%2C%20quiero%20informaci%C3%B3n%20sobre%20tus%20clases%20y%20cursos." target="_blank" class="btn-primary">Consultar Próximas Clases</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <h2>¿Lista para consentirte?</h2>
+      <p>Agenda tu cita o solicita información sobre nuestros cursos directamente por WhatsApp. Estamos en Rionegro para brindarte la mejor experiencia.</p>
+      <a href="https://wa.me/573107770983?text=Hola%20Tatiana%2C%20vi%20tu%20p%C3%A1gina%20web%20y%20quiero%20agendar." target="_blank" class="btn-primary">Escribir al WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Tatiana Cardona Studio &bull; Rionegro &bull; <a href="https://www.instagram.com/tatianacardonastudio/" target="_blank">@tatianacardonastudio</a></p>
+    <p class="demo-credit">Demo web diseñada por <strong>TecnologySmith</strong></p>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <span class="lightbox-close" id="lightboxClose">&times;</span>
+    <img src="" alt="Vista ampliada" id="lightboxImg" />
+  </div>
+
+  <!-- WhatsApp Float -->
+  <a href="https://wa.me/573107770983" target="_blank" class="wa-float" title="Chatear por WhatsApp">💬</a>
+
+  <script>
+    // Mobile menu
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    menuToggle.addEventListener('click', () => navMenu.classList.toggle('open'));
+
+    // Gallery filters
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        galleryItems.forEach(item => {
+          item.style.display = (filter === 'all' || item.dataset.category === filter) ? 'block' : 'none';
+        });
+      });
+    });
+
+    // Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    galleryItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const img = item.querySelector('img');
+        lightboxImg.src = img.src;
+        lightbox.classList.add('active');
+      });
+    });
+
+    lightboxClose.addEventListener('click', () => lightbox.classList.remove('active'));
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) lightbox.classList.remove('active');
+    });
+  </script>
+</body>
+</html>
